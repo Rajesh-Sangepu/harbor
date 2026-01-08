@@ -641,7 +641,19 @@ It's easy to run the job service.
 go build -a -o jobservice
 ```
 
-* Second, create configuration yaml file and [configure](#configuration) the job service.
+* Second, generate SSL certificates for HTTPS (if using HTTPS protocol):
+
+```shell
+# For testing/development, use the provided script:
+./generateCerts.sh
+
+# This will generate server.crt and server.key files
+# For production, obtain certificates from a trusted Certificate Authority
+```
+
+**Security Note**: Never commit private keys (`server.key`) to version control. The `server.key` file should contain your actual private key and be kept secure.
+
+* Third, create configuration yaml file and [configure](#configuration) the job service.
 
 * Then, export the secret via ENV variable `CORE_SECRET`.
 
